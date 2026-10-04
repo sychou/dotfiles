@@ -1,0 +1,15 @@
+# Linux platform paths for wells specifically. Included from ~/.gitconfig;
+# yadm links the right variant via `yadm alt` (hostname match outweighs the
+# plain os.Linux variant).
+#
+# wells installs 1Password from the snap, not the deb, so the SSH signer
+# lives under /snap/1password/current/app/ instead of /opt/1Password.
+
+[credential "https://github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+[gpg "ssh"]
+	program = /snap/1password/current/app/op-ssh-sign
