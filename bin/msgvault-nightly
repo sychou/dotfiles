@@ -31,7 +31,7 @@ setopt no_unset pipefail
 zmodload zsh/datetime
 
 MSGVAULT=${MSGVAULT:-$HOME/.local/bin/msgvault}
-LOG=${MSGVAULT_NIGHTLY_LOG:-/srv/data/msgvault/nightly.log}
+LOG=${MSGVAULT_NIGHTLY_LOG:-/srv/msgvault/nightly.log}
 GRANOLA_SOURCE=${GRANOLA_SOURCE:-isomer-meetings}
 CAL_ACCOUNT=${CAL_ACCOUNT:-sean@choufam.com}
 
@@ -113,8 +113,18 @@ before=$(count_messages)
 print "messages before: $before"
 
 run_step sync            $MSGVAULT sync
-run_step sync-calendar   $MSGVAULT sync-calendar --min-access-role owner "$CAL_ACCOUNT"
+# Only Sean's own calendars. As the choufam admin he owns every family
+# member's calendar too, and the access-role filter archived all of theirs.
+CAL_FAMILY=c_e2d744372748146a44e1ebb777cd5af5200b433cb8f2cf2332436e2355f16e54@group.calendar.google.com
+run_step sync-calendar   $MSGVAULT sync-calendar "$CAL_ACCOUNT" \
+  --calendar sean@choufam.com --calendar sean@isomer.ai --calendar "$CAL_FAMILY"
 run_granola
+
+# Embeddings top-up — keeps semantic search current with the night's syncs.
+# Runs on wells' own Ollama (localhost); the nightly delta is tens of
+# messages, seconds of CPU. Sequenced before the backup so each snapshot
+# carries current vectors. A failure degrades the run but never blocks it.
+run_step embeddings     $MSGVAULT embeddings resume
 
 after=$(count_messages)
 print "messages after:  $after  (+$(( after - before )))"
