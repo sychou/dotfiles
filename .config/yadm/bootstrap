@@ -233,7 +233,6 @@ macos_formulae() {
         tree \
         tree-sitter-cli \
         uv \
-        vercel \
         yadm \
         yazi \
         yq
@@ -251,7 +250,7 @@ macos_fonts() {
 # the terminal, the browser, the editor, containers, the tailnet.
 CASKS_CORE=(
     1password 1password-cli docker-desktop ghostty google-chrome
-    tailscale-app visual-studio-code
+    tailscale-app vercel visual-studio-code
 )
 
 # Apps that only mean anything to someone sitting at the machine. Apps tied to
