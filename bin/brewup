@@ -8,7 +8,7 @@
 # summarized, never fatal to the rest of the run.
 #
 # Machine-aware: ollama runs as a LaunchAgent on verne (no sudo), as a
-# LaunchDaemon on lem/tiptree (sudo needed for the restart; you'll be
+# LaunchDaemon on lem/ory (sudo needed for the restart; you'll be
 # prompted), and as a plain `brew services` service on clive. yadm pull can
 # fail on lem when the 1Password SSH agent is locked — see the summary hint
 # when that happens.
