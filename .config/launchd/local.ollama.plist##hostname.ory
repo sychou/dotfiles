@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
   <key>Label</key><string>local.ollama</string>
-  <!-- tiptree: LaunchDaemon (system domain), runs headless as sean — sean has
+  <!-- ory: LaunchDaemon (system domain), runs headless as sean — sean has
        no GUI session on this box, so a LaunchAgent would never load. Install
        with bin/install-launch-daemon.sh (sudo), or automatically by the bootstrap;
        source of truth is this yadm-tracked file, the copy in

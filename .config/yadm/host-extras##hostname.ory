@@ -1,4 +1,4 @@
-# tiptree host extras — sourced by ~/.config/yadm/bootstrap
+# ory host extras — sourced by ~/.config/yadm/bootstrap
 #
 # Sheldon's box. OpenClaw is installed by hand; obsidian-headless replaces the
 # desktop app, syncing the OpenClaw workspace as the "Sheldon" vault. None of
@@ -7,7 +7,7 @@
 #
 # log/warn/manual and the rest of bootstrap's helpers are in scope here.
 
-manual "tiptree: install OpenClaw by hand — see the vault note 'How to Set Up a New Machine'."
+manual "ory: install OpenClaw by hand — see the vault note 'How to Set Up a New Machine'."
 
 # The sync agent cannot be a tracked plist like every other launchd job here:
 # it must not be loaded until `ob` is logged in and the workspace is linked, and
@@ -57,11 +57,11 @@ PLIST
     return 1
 }
 
-# --- tiptree: the OpenClaw workspace as an Obsidian vault ------------------
+# --- ory: the OpenClaw workspace as an Obsidian vault ------------------
 #
 # Sheldon's OpenClaw workspace is mirrored into Obsidian Sync as the "Sheldon"
 # vault, so the agent's working files are readable and reviewable from any
-# machine running Obsidian. tiptree gets obsidian-headless rather than the
+# machine running Obsidian. ory gets obsidian-headless rather than the
 # desktop cask: nobody sits at this box, it only needs to move files.
 #
 # `ob login` is interactive (email, password, MFA), so it cannot run here.
@@ -78,7 +78,7 @@ OB_LABEL="md.obsidian.headless-sync"
 # exists. The shim survives version bumps.
 OB_BIN="$HOME/.local/share/mise/shims/ob"
 
-tiptree_obsidian_sync_agent() {
+ory_obsidian_sync_agent() {
     # WorkingDirectory is load-bearing: `ob sync` resolves which vault it is
     # operating on from the directory it starts in. KeepAlive because unlike
     # the ollama agent this one is a one-shot that must not exit — `--continuous`
@@ -89,15 +89,15 @@ tiptree_obsidian_sync_agent() {
         "$OB_BIN" sync --continuous || return 1
 
     log "  continuous sync running — log: ~/Library/Logs/${OB_LABEL}.log"
-    # tiptree is headless and not Sean's machine, so a silently dead sync would
+    # ory is headless and not Sean's machine, so a silently dead sync would
     # go unnoticed indefinitely, so the run is worth confirming by hand once.
-    manual "Confirm the Obsidian sync is actually running on tiptree — nothing
+    manual "Confirm the Obsidian sync is actually running on ory — nothing
       there will surface a failure locally:
       launchctl print gui/\$(id -u)/${OB_LABEL} | head -20
       tail ~/Library/Logs/${OB_LABEL}.err"
 }
 
-tiptree_obsidian_headless() {
+ory_obsidian_headless() {
     [ -d "$OB_WORKSPACE" ] || {
         warn "$OB_WORKSPACE not found; install OpenClaw first, then re-run"
         return 1
@@ -129,7 +129,7 @@ tiptree_obsidian_headless() {
 
     # Ask ob whether this folder is linked rather than inferring it from a
     # .obsidian directory. That inference was wrong on the first real run:
-    # tiptree's workspace had an EMPTY .obsidian, so the guard skipped
+    # ory's workspace had an EMPTY .obsidian, so the guard skipped
     # sync-setup, and the agent would have been installed against an unlinked
     # folder — syncing nothing, reporting success. A directory Obsidian creates
     # for its own reasons says nothing about Sync being configured.
@@ -141,7 +141,7 @@ tiptree_obsidian_headless() {
             || { warn "could not link $OB_WORKSPACE to '$OB_VAULT'"; return 1; }
     fi
 
-    tiptree_obsidian_sync_agent
+    ory_obsidian_sync_agent
 }
 
-tiptree_obsidian_headless
+ory_obsidian_headless
