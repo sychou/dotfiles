@@ -8,14 +8,14 @@
 # summarized, never fatal to the rest of the run.
 #
 # Machine-aware: ollama runs as a LaunchAgent on verne (no sudo), as a
-# LaunchDaemon on lem/ory (sudo needed for the restart; you'll be
-# prompted), and as a plain `brew services` service on clive. yadm pull can
-# fail on lem when the 1Password SSH agent is locked — see the summary hint
+# LaunchDaemon on alba/ory (sudo needed for the restart; you'll be
+# prompted), and as a plain `brew services` service on argo. yadm pull can
+# fail on alba when the 1Password SSH agent is locked — see the summary hint
 # when that happens.
 #
-# msgvault: the Macs are clients of the daemon on wells, which brew never
+# msgvault: the Macs are clients of the daemon on memex, which brew never
 # updates. A client newer than the daemon refuses to talk to it, so the sync
-# section checks wells' version first and says how to catch it up.
+# section checks memex' version first and says how to catch it up.
 
 set -u
 
@@ -82,7 +82,7 @@ if command -v brew >/dev/null && brew list --versions ollama >/dev/null 2>&1; th
     elif [ -f "$HOME/Library/LaunchAgents/local.ollama.plist" ]; then
       launchctl kickstart -k "gui/$(id -u)/local.ollama" && restarted=1 || restarted=0
     elif brew services list 2>/dev/null | awk '$1=="ollama"{print $2}' | grep -q started; then
-      # clive runs the stock Homebrew service (sh.brew.ollama), not a local.ollama plist
+      # argo runs the stock Homebrew service (sh.brew.ollama), not a local.ollama plist
       brew services restart ollama >/dev/null && restarted=1 || restarted=0
     else
       restarted=skip
@@ -153,21 +153,21 @@ fi
 
 section "msgvault sync"
 if command -v msgvault >/dev/null; then
-  # The archive lives on wells and brew only upgrades the client here. A client
+  # The archive lives on memex and brew only upgrades the client here. A client
   # ahead of the daemon fails with "daemon API schema version … incompatible",
   # so compare versions first. ssh failure (offline, no tailnet) is not fatal:
   # fall through to the sync and let it report.
   mv_ver() { sed -n 's/^msgvault v\{0,1\}\([0-9][0-9.]*\).*/\1/p' | head -1; }
   client_ver=$(msgvault version 2>/dev/null | mv_ver)
-  server_ver=$(ssh -o BatchMode=yes -o ConnectTimeout=5 wells '~/.local/bin/msgvault version' 2>/dev/null | mv_ver)
+  server_ver=$(ssh -o BatchMode=yes -o ConnectTimeout=5 memex '~/.local/bin/msgvault version' 2>/dev/null | mv_ver)
   if [ -n "$client_ver" ] && [ -n "$server_ver" ] && [ "$client_ver" != "$server_ver" ] &&
      [ "$(printf '%s\n%s\n' "$client_ver" "$server_ver" | sort -V | head -1)" = "$server_ver" ]; then
-    fail "msgvault: wells daemon $server_ver is behind client $client_ver"
-    echo "  upgrade wells (see [[Wells msgvault Server]] → Upgrades):"
-    echo "    ssh wells '~/.local/bin/msgvault backup create --tag pre-$client_ver-upgrade && ~/.local/bin/msgvault update --yes && ~/.local/bin/msgvault serve stop'"
+    fail "msgvault: memex daemon $server_ver is behind client $client_ver"
+    echo "  upgrade memex (see [[Memex msgvault Server]] → Upgrades):"
+    echo "    ssh memex '~/.local/bin/msgvault backup create --tag pre-$client_ver-upgrade && ~/.local/bin/msgvault update --yes && ~/.local/bin/msgvault serve stop'"
     echo "  first start may migrate for several minutes; never use 'serve restart' there"
   else
-    [ -z "$server_ver" ] && note "couldn't read wells' msgvault version over ssh; syncing anyway"
+    [ -z "$server_ver" ] && note "couldn't read memex' msgvault version over ssh; syncing anyway"
     # Cheap incremental catch-up; the scheduled msgvault-nightly run owns the
     # full ordered pass (calendar, Granola, backup).
     msgvault sync && ok "msgvault sync" || fail "msgvault sync"

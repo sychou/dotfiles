@@ -3,18 +3,18 @@
 <plist version="1.0">
 <dict>
   <key>Label</key><string>com.sychou.msgvault-repo-sync</string>
-  <!-- lem: pull the msgvault backup repo from wells.
+  <!-- alba: pull the msgvault backup repo from memex.
 
-       wells holds the archive and writes snapshots to its own internal drive;
-       lem keeps an offsite copy. The repo is
+       memex holds the archive and writes snapshots to its own internal drive;
+       alba keeps an offsite copy. The repo is
        content-addressed, so this is genuinely incremental — after the first
        ~91G seed only new packs cross the tailnet, and a night that adds 45,000
        messages moved 4.1G.
 
-       07:00, an hour after wells' nightly snapshot at 06:00, so a run always
+       07:00, an hour after memex' nightly snapshot at 06:00, so a run always
        replicates a finished snapshot rather than a half-written one.
        StartCalendarInterval, not StartInterval: this wants a specific hour
-       relative to wells' cron, not "every N seconds from whenever it
+       relative to memex' cron, not "every N seconds from whenever it
        loaded".
 
        rsync && curl: a successful pull pings the lem-backup-pulled check on
@@ -31,7 +31,7 @@
   <array>
     <string>/bin/sh</string>
     <string>-c</string>
-    <string>/usr/bin/rsync -a --partial wells:/home/sean/backups/msgvault/ /Users/sean/Backups/msgvault/ &amp;&amp; /usr/bin/curl -fsS -m 10 --retry 3 "$(cat /Users/sean/.config/healthchecks/lem-backup-pulled.url)"</string>
+    <string>/usr/bin/rsync -a --partial memex:/home/sean/backups/msgvault/ /Users/sean/Backups/msgvault/ &amp;&amp; /usr/bin/curl -fsS -m 10 --retry 3 "$(cat /Users/sean/.config/healthchecks/lem-backup-pulled.url)"</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>

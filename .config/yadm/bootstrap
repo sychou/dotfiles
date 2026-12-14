@@ -9,7 +9,7 @@
 #   exit node    it forwards traffic for the rest of the tailnet
 #
 # Bootstrap asks for each at the start of the run. They are not exclusive —
-# lem is a daily driver that also serves ollama to the tailnet.
+# alba is a daily driver that also serves ollama to the tailnet.
 #
 # Genuinely per-machine work is DATA, not branches, and yadm already keys files
 # on hostname:
@@ -313,7 +313,7 @@ macos_1password_agent() {
 
 ubuntu_apt() {
     # The Ubuntu archives over plain HTTP are unreachable from some networks —
-    # wells' path filters port 80 to Canonical's mirrors specifically (https to
+    # memex' path filters port 80 to Canonical's mirrors specifically (https to
     # the same hosts answers instantly, and other http sites work fine). The
     # installer writes http:// sources, so every fetch from the main archive —
     # including unattended security upgrades — fails silently until switched.
@@ -580,7 +580,7 @@ EOF
 }
 
 # Install (or update) a cron entry, keyed on a marker comment so re-running
-# bootstrap neither duplicates it nor disturbs entries added by hand. wells
+# bootstrap neither duplicates it nor disturbs entries added by hand. memex
 # already carries jobs that predate this file; clobbering the crontab would
 # silently drop them.
 #
@@ -691,7 +691,7 @@ EOF
 
 # Every machine runs zsh. The tracked shell config — aliases, PATH, mise
 # activation, starship, secrets — is all zsh; a box left on bash silently
-# gets none of it. wells ran bash for a year and every alias and runtime
+# gets none of it. memex ran bash for a year and every alias and runtime
 # lookup quietly broke there. macOS has shipped zsh as the default since
 # Catalina, so this is a no-op on the Macs unless an account was switched.
 common_zsh() {
@@ -805,7 +805,7 @@ common_qmd_skill() {
     fi
 }
 
-# mlx-lm is macOS-only: MLX targets Apple silicon, so on wells the install just
+# mlx-lm is macOS-only: MLX targets Apple silicon, so on memex the install just
 # fails. Kept out of the shared list rather than guarded inside the loop, so the
 # reason is visible where the list is read.
 UV_TOOLS="tldr csvkit"
@@ -842,10 +842,10 @@ common_claude_code() {
     curl -fsSL https://claude.ai/install.sh | bash
 }
 
-# msgvault: the archive itself lives on wells; every other machine runs only
+# msgvault: the archive itself lives on memex; every other machine runs only
 # the client. The generated agent skills install idempotently, so this is safe
 # to re-run. The client CONFIG does not install itself — ~/.msgvault/config.toml
-# carries the wells API key and is deliberately kept out of dotfiles.
+# carries the memex API key and is deliberately kept out of dotfiles.
 common_msgvault() {
     command_exists msgvault || return 0
     log "Installing the msgvault agent skills"
@@ -853,7 +853,7 @@ common_msgvault() {
         || warn "msgvault skills install failed"
     if [ ! -f "$HOME/.msgvault/config.toml" ]; then
         manual "Copy ~/.msgvault/config.toml from a machine that has it. It points
-      [remote] at wells and carries the API key, so it is secret and not
+      [remote] at memex and carries the API key, so it is secret and not
       tracked here. Without it, msgvault has no archive to talk to — which
       also means no email AND no Granola meetings, since both live there."
     fi
@@ -861,8 +861,8 @@ common_msgvault() {
 
 # Every machine gets the same cloud models — they run on ollama.com, so a
 # pull is metadata-only and costs nothing locally. Local models are the
-# opposite: machine-specific by design (what fits lem's GPU has no business
-# on wells), so they are never pulled here — see the summary note.
+# opposite: machine-specific by design (what fits alba's GPU has no business
+# on memex), so they are never pulled here — see the summary note.
 OLLAMA_CLOUD_MODELS="mistral-large-3:675b-cloud gemma4:31b-cloud glm-5.2:cloud"
 
 # Our own launchd job, whichever domain a given host runs it in. Defined here

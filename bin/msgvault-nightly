@@ -121,7 +121,7 @@ run_step sync-calendar   $MSGVAULT sync-calendar "$CAL_ACCOUNT" \
 run_granola
 
 # Embeddings top-up — keeps semantic search current with the night's syncs.
-# Runs on wells' own Ollama (localhost); the nightly delta is tens of
+# Runs on memex' own Ollama (localhost); the nightly delta is tens of
 # messages, seconds of CPU. Sequenced before the backup so each snapshot
 # carries current vectors. A failure degrades the run but never blocks it.
 run_step embeddings     $MSGVAULT embeddings resume
