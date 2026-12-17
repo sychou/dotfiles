@@ -8,9 +8,9 @@
 # summarized, never fatal to the rest of the run.
 #
 # Machine-aware: ollama runs as a LaunchAgent on verne (no sudo), as a
-# LaunchDaemon on alba/ory (sudo needed for the restart; you'll be
+# LaunchDaemon on nostromo/ory (sudo needed for the restart; you'll be
 # prompted), and as a plain `brew services` service on argo. yadm pull can
-# fail on alba when the 1Password SSH agent is locked — see the summary hint
+# fail on nostromo when the 1Password SSH agent is locked — see the summary hint
 # when that happens.
 #
 # msgvault: the Macs are clients of the daemon on memex, which brew never

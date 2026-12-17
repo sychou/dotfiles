@@ -9,7 +9,7 @@
 #   exit node    it forwards traffic for the rest of the tailnet
 #
 # Bootstrap asks for each at the start of the run. They are not exclusive —
-# alba is a daily driver that also serves ollama to the tailnet.
+# nostromo is a daily driver that also serves ollama to the tailnet.
 #
 # Genuinely per-machine work is DATA, not branches, and yadm already keys files
 # on hostname:
@@ -861,7 +861,7 @@ common_msgvault() {
 
 # Every machine gets the same cloud models — they run on ollama.com, so a
 # pull is metadata-only and costs nothing locally. Local models are the
-# opposite: machine-specific by design (what fits alba's GPU has no business
+# opposite: machine-specific by design (what fits nostromo's GPU has no business
 # on memex), so they are never pulled here — see the summary note.
 OLLAMA_CLOUD_MODELS="mistral-large-3:675b-cloud gemma4:31b-cloud glm-5.2:cloud"
 
